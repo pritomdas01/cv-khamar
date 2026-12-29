@@ -68,50 +68,68 @@ header{text-align:center;padding:20px 16px 0}header h1{font-size:30px;color:var(
 .t .cols ul{columns:3}
 .t-corp .hr{display:flex;justify-content:space-between;gap:20px}.t-corp .hr img{border-radius:50%;object-fit:cover;height:105px!important;width:105px!important}
 .t-corp h3{background:#eef1f5;border:0;border-left:5px solid #17477e;color:#17477e;text-align:center;padding:2px}
-:is(#sheet,.sheet).t-modern{display:grid;grid-template-columns:250px 1fr;padding:0;background:linear-gradient(90deg,#0d6b63 250px,#fff 250px)}
+:is(#sheet,.sheet).t-modern{display:grid;grid-template-columns:250px 1fr;padding:0;background:linear-gradient(90deg,#14284f 250px,#fff 250px)}
 .t-modern aside{color:#fff;padding:36px 22px;align-self:start;overflow-wrap:anywhere}
 .t-modern aside img{display:block;margin:0 auto 18px;object-fit:cover;border:3px solid #fff}
 .t-modern aside h3{border-color:#fff}.t-modern .ci{margin-bottom:6px}
-.t-modern .mn{padding:36px 30px;min-width:0}.t-modern .mn h3{color:#0d6b63;border-color:#0d6b63}
+.t-modern .mn{padding:36px 30px;min-width:0}.t-modern .mn h3{color:#14284f;border-color:#14284f}
 .bio td:nth-child(4){white-space:nowrap}
 #lang{float:right;padding:4px 12px}
-#wrap{position:relative}#wrap.sample::after{content:attr(data-note);position:absolute;top:8px;left:8px;right:8px;background:#dcf7e9;color:#0f3d2e;padding:4px 10px;border-radius:6px;text-align:center;font-size:13px}
+#wrap{position:relative}#wrap.sample::after{content:attr(data-note);position:absolute;top:8px;left:8px;right:8px;background:#e3ecff;color:#08132e;padding:4px 10px;border-radius:6px;text-align:center;font-size:13px}
 #print{display:none}
-header{background:linear-gradient(#0f3d2e,#17573f);color:#eaf3e4;padding:30px 16px 26px;border-bottom:5px solid #4fd69c}
-header h1{color:#9af0c6;font-size:clamp(28px,7vw,44px);line-height:1.3}
-#lang{color:#9af0c6;border-color:#9af0c6}
-:root{--bg:#eef3e9;--ac:#17694a;--line:#c8d6c4}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1712;--card:#18241d;--ac:#6fcf9f;--line:#31473a}}
+header{background:linear-gradient(#08132e,#173a7a);color:#cfdcf7;padding:30px 16px 26px;border-bottom:5px solid #7fb0ff}
+header h1{color:#e3ecff;font-size:clamp(28px,7vw,44px);line-height:1.3}
+#lang{color:#e3ecff;border-color:#e3ecff}
+:root{--bg:#f2f4fa;--ac:#1e3f8f;--line:#d6ddec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#080e1d;--card:#111a30;--ac:#93b8ff;--line:#28375a}}
 .card{border-radius:12px;transition:transform .2s}
 .card:hover{transform:translateY(-6px) rotate(-1deg)}
 .card:active{transform:scale(.96)}
-.card[aria-pressed=true]{border-color:#4fd69c;position:relative}
-.card[aria-pressed=true]::after{content:'✓';position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;background:#4fd69c;color:#173;font-weight:700}
+.card[aria-pressed=true]{border-color:#7fb0ff;position:relative}
+.card[aria-pressed=true]::after{content:'✓';position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;background:#7fb0ff;color:#08132e;font-weight:700}
 #gal{padding-top:22px;scroll-snap-type:x proximity}.card{scroll-snap-align:start}
 fieldset{border:1px solid var(--line);border-radius:12px}
 legend{cursor:pointer;margin:0}
 legend::after{content:'▾';float:right;transition:transform .2s}
 fieldset.closed>legend::after{transform:rotate(-90deg)}
 fieldset.closed>:not(legend){display:none}
-input[type=text]:focus,textarea:focus,select:focus{outline:2px solid #4fd69c;border-color:transparent}
+input[type=text]:focus,textarea:focus,select:focus{outline:2px solid #7fb0ff;border-color:transparent}
 #bar{margin-bottom:12px;font-size:14px}
 #bar span{display:block;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
-#fill{display:block;height:100%;width:0;background:#4fd69c;transition:width .3s}
+#fill{display:block;height:100%;width:0;background:#7fb0ff;transition:width .3s}
 #dl{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:12px}
 #peek{display:none}
-@media(max-width:899px){#peek{display:block;position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:5;background:#4fd69c;border-color:#4fd69c;color:#16261c;border-radius:30px}}
+@media(max-width:899px){#peek{display:block;position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:5;background:#7fb0ff;border-color:#7fb0ff;color:#08132e;border-radius:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 button{position:relative;transition:transform .12s,filter .2s}
 button:hover{filter:brightness(1.08)}button:active{transform:scale(.95)}
 .card{overflow:visible}
-.rip{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#4fd69c;pointer-events:none;animation:rip .5s forwards}
+.rip{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#7fb0ff;pointer-events:none;animation:rip .5s forwards}
 @keyframes rip{to{transform:scale(9);opacity:0}}
-input.ok,textarea.ok{border-color:#2fae78;box-shadow:inset 4px 0 0 #2fae78}
+input.ok,textarea.ok{border-color:#3b6fd8;box-shadow:inset 4px 0 0 #3b6fd8}
 .pop{animation:pop .5s}
-@keyframes pop{50%{box-shadow:0 0 0 5px #4fd69c}}
+@keyframes pop{50%{box-shadow:0 0 0 5px #7fb0ff}}
 .bit{position:fixed;top:-12px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
 @media(prefers-reduced-motion:reduce){.rip,.bit{display:none}.pop{animation:none}}
+header{background:radial-gradient(120% 160% at 50% 0,#1d3f86,#08132e 70%);border-bottom:1px solid #7fb0ff}
+header h1{font-family:'EB Garamond','Noto Serif Bengali',serif;letter-spacing:.5px}
+fieldset{padding:18px;box-shadow:0 8px 24px -18px #08132e}
+legend{font-size:17px;margin-bottom:12px}
+.r{flex-wrap:wrap;margin:12px 0}.r>label:not(.x){width:100%;font-size:13px;font-weight:600}
+.cap{display:block;font-size:13px;font-weight:600;min-width:0}
+.ed .g{grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){.ed .g{grid-template-columns:1fr 1fr}}
+input[type=text],textarea,select{padding:11px 12px;border-radius:9px;font-weight:400}
+textarea{min-height:76px}
+#dl,#peek{box-shadow:0 10px 24px -10px #08132e}
+#dl{background:linear-gradient(135deg,#1e3f8f,#08132e);border-color:#7fb0ff;color:#fff}
+.r>input[type=text],.r>input[type=range],.r>select{flex:1 0 100%}
+:root:root:root{--bg:#0a1433;--card:#12204a;--ink:#eef2ff;--line:#2d4383;--ac:#8fb4ff;color-scheme:dark}
+body{background:linear-gradient(#0a1433,#0d1b45) fixed}
+header{background:#060d26}
+input[type=text],textarea,select{background:#0a1536}
+#dl{background:linear-gradient(135deg,#2c55c4,#1b3788)}
 @media print{
  @page{size:A4;margin:12mm 0}
  body>*:not(#print){display:none!important}
@@ -156,13 +174,14 @@ input.ok,textarea.ok{border-color:#2fae78;box-shadow:inset 4px 0 0 #2fae78}
 const $=s=>document.querySelector(s);
 /* ইউনিভার্সিটির ঘর: শুধু ডিগ্রি, ইউনিভার্সিটি, ডিপার্টমেন্ট, CGPA। drop = বাদ যাওয়া ইনডেক্স */
 function uni(x,names,drop){const k=names.indexOf(x.c[0]);if(k<0)return;x.u=k%2?'m':'b';x.c[0]='';drop.forEach(i=>x.c[i]='')}
-const UPH=u=>[u==='b'?'Degree: BSc (Engg) in Computer Science / BBA in Marketing':'Degree: MSc in Computer Science / MBA in Marketing','University name','Department / Faculty','CGPA'];
+const UPH=()=>['Degree','University name','Department / Faculty','CGPA'];
+const EX={'Degree':'BSc (Engg) in Computer Science / BBA in Marketing','University name':'University of Chittagong','Department / Faculty':'Faculty of Engineering','CGPA':'3.75'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* ---- demo data: কাল্পনিক, শুধু দেখানোর জন্য ---- */
 const DEMO=location.hash==='#demo';
 function avatar(){const c=document.createElement('canvas');c.width=420;c.height=520;const x=c.getContext('2d');x.fillStyle='#9fc0e0';x.fillRect(0,0,420,520);x.fillStyle='#33475b';x.beginPath();x.arc(210,200,95,0,7);x.fill();x.beginPath();x.ellipse(210,520,170,190,0,0,7);x.fill();return c.toDataURL('image/jpeg')}
 const ADDR='Chattogram Cantonment, Chattogram',PHONE='01XXXXXXXXX',MAIL='messi.demo@example.com';
-const EDU=[['Junior School Certificate (JSC)','Chattogram Cantonment Public School','2014','Chattogram','','5.00'],['Secondary School Certificate (SSC)','Chattogram Cantonment Public School','2016','Chattogram','Business Studies','5.00'],['Higher Secondary Certificate (HSC)','Dhaka College','2018','Dhaka','Business Studies','5.00'],['BBA in Marketing','University of Dhaka','','','Marketing','3.75'],['MBA in Marketing','University of Dhaka','','','Marketing','3.80']];
+const EDU=[['Junior School Certificate (JSC)','Chattogram Cantonment Public School','2014','Chattogram','','5.00'],['Secondary School Certificate (SSC)','Chattogram Cantonment Public School','2016','Chattogram','Business Studies','5.00'],['Higher Secondary Certificate (HSC)','Dhaka College','2018','Dhaka','Business Studies','5.00'],['BBA in Marketing','University of Dhaka','','','Marketing','3.75']];
 function fillBio(S){
  const v={'নাম':'Lionel Messi','পিতার নাম':'Robert Messi','মাতার নাম':'Maria Messi','জন্ম তারিখ':'10-05-1999','ধর্ম':'খ্রিস্টান','বর্তমান ঠিকানা':ADDR,'স্থায়ী ঠিকানা':ADDR,'লিঙ্গ':'পুরুষ','বৈবাহিক অবস্থা':'অবিবাহিত','রক্তের গ্রুপ':'O+','জাতীয়তা':'বাংলাদেশি','এনআইডি নম্বর':'XXXXXXXXXX','উচ্চতা ও ওজন':'5\'7", 68 kg','মোবাইল নম্বর':PHONE,'ইমেইল':MAIL};
  S.info.forEach(f=>f.v=v[f.l]||'');
@@ -192,12 +211,13 @@ edu:['এসএসসি (SSC)','এইচএসসি (HSC)','স্নাত�
 more:['কাজের অভিজ্ঞতা','দক্ষতা','ভাষা','অতিরিক্ত তথ্য'].map((l,i)=>({l,v:'',on:i<2})),sign:true};
 if(DEMO)fillBio(S);else try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.info)S=o}catch(e){}
 S.edu.forEach(x=>uni(x,['স্নাতক / ডিগ্রি','স্নাতকোত্তর'],[3]));
+S.edu=S.edu.filter(x=>x.u!=='m'||x.c.some(v=>v.trim()));
 const OPT={'ধর্ম':['ইসলাম','হিন্দু','বৌদ্ধ','খ্রিস্টান'],'লিঙ্গ':['পুরুষ','মহিলা','অন্যান্য'],'বৈবাহিক অবস্থা':['অবিবাহিত','বিবাহিত'],'রক্তের গ্রুপ':['A+','A-','B+','B-','AB+','AB-','O+','O-']};
 const EH=['পরীক্ষার নাম','প্রতিষ্ঠান','বোর্ড/বিভাগ','সাল','ফলাফল'];
 
 function el(tag,props,parent){const e=Object.assign(document.createElement(tag),props);parent&&parent.appendChild(e);return e}
 function check(obj,k,parent){const c=el('input',{type:'checkbox',checked:obj[k]},parent);c.onchange=()=>{obj[k]=c.checked;draw()};return c}
-function field(obj,k,parent,tag,ph){const e=el(tag||'input',{value:obj[k]},parent);if(!tag)e.type='text';e.placeholder=ph||'';e.setAttribute('aria-label',ph||obj.l||'');e.oninput=()=>{obj[k]=e.value;draw()};return e}
+function field(obj,k,parent,tag,ph){if(parent.className==='g'){parent=el('label',{className:'cap'},parent);el('span',{textContent:ph},parent)}const e=el(tag||'input',{value:obj[k]},parent);if(!tag)e.type='text';e.placeholder=EX[ph]||(parent.className==='cap'?'':ph||'');e.setAttribute('aria-label',ph||obj.l||'');e.oninput=()=>{obj[k]=e.value;draw()};return e}
 function infoRow(f){
  const r=el('div',{className:'r'},$('#info')),lab=el('label',{},r);check(f,'on',lab);el('span',{textContent:f.l},lab);
  if(f.custom){lab.lastChild.remove();field(f,'l',lab,null,'ঘরের নাম')}
@@ -206,10 +226,12 @@ function infoRow(f){
 }
 S.info.forEach(infoRow);
 $('#add').onclick=()=>{const f={l:'',v:'',on:true,custom:true};S.info.push(f);infoRow(f)};
-S.edu.forEach(x=>{
- const d=el('div',{className:'ed'},$('#edu')),lab=el('label',{className:'r'},d);check(x,'on',lab);el('span',{textContent:x.u?(x.u==='b'?'স্নাতক / ডিগ্রি':'স্নাতকোত্তর'):x.c[0]},lab);
- const g=el('div',{className:'g'},d);if(x.u)[0,1,2,4].forEach((i,n)=>field(x.c,i,g,null,UPH(x.u)[n]));else EH.forEach((h,i)=>field(x.c,i,g,null,h))
-});
+function eduRow(x){
+ const d=el('div',{className:'ed'},$('#edu')),lab=el('label',{className:'r'},d);check(x,'on',lab);el('span',{textContent:x.u?'ইউনিভার্সিটি':x.c[0]},lab);
+ const g=el('div',{className:'g'},d);if(x.u)[0,1,2,4].forEach((i,n)=>field(x.c,i,g,null,UPH()[n]));else EH.forEach((h,i)=>field(x.c,i,g,null,h))
+}
+S.edu.forEach(eduRow);
+el('button',{type:'button',textContent:'+ আরেকটা ডিগ্রি'},$('#edu').parentNode.insertBefore(el('p',{}),$('#edu').nextSibling)).onclick=()=>{const x={on:true,u:'m',c:['','','','','']};S.edu.push(x);eduRow(x);draw()};
 S.more.forEach(m=>{const lab=el('label',{className:'r'},$('#more'));check(m,'on',lab);el('span',{textContent:m.l},lab);field(m,'v',$('#more'),'textarea',m.l)});
 const sl=el('label',{className:'r'},$('#more'));check(S,'sign',sl);el('span',{textContent:'স্বাক্ষরের জায়গা'},sl);
 $('#onPhoto').checked=S.onPhoto;
@@ -237,20 +259,22 @@ dec:{on:true,v:'I declare that all the information included here is true to my k
 if(DEMO)fillCv(C);else try{const o=JSON.parse(localStorage.getItem('cv-v2'));if(o&&o.tabs)C=o}catch(e){}
 C.aca.f=C.aca.f.filter(x=>x.u||x.c.some(v=>v.trim()));
 C.aca.f.forEach(x=>uni(x,['Bachelor (Honours)','Masters'],[2,3]));
-['b','m'].forEach(u=>{if(!C.aca.f.some(x=>x.u===u))C.aca.f.push({on:true,u,c:['','','','','','']})});
+['b'].forEach(u=>{if(!C.aca.f.some(x=>x.u===u))C.aca.f.push({on:true,u,c:['','','','','','']})});
+C.aca.f=C.aca.f.filter(x=>x.u!=='m'||x.c.some(v=>v.trim()));
+S.edu=S.edu.filter(x=>x.u!=='m'||x.c.some(v=>v.trim()));
 S.edu.forEach(x=>{if(!x.c.slice(x.u?0:1).some(v=>v.trim()))x.on=true});
 const AH=['Name of Exam','Institution','Passing Year','Board','Group','Result'];
 function group(title,o){const s=el('fieldset',{},$('#cvf')),lg=el('legend',{},s),lab=el('label',{className:'r'},lg);check(o,'on',lab);el('span',{textContent:title},lab);return s}
 function line(f,p){const r=el('div',{className:'r'},p),lab=el('label',{},r);check(f,'on',lab);el('span',{textContent:f.l},lab);field(f,'v',r)}
 function block(x,p,heads,title){
  const d=el('div',{className:'ed'},p),lab=el('label',{className:'r'},d);check(x,'on',lab);el('span',{textContent:title},lab);
- const g=el('div',{className:'g'},d);if(x.u)[0,1,4,5].forEach((i,n)=>field(x.c,i,g,null,UPH(x.u)[n]));else heads.forEach((h,i)=>field(x.c,i,g,null,h))
+ const g=el('div',{className:'g'},d);if(x.u)[0,1,4,5].forEach((i,n)=>field(x.c,i,g,null,UPH()[n]));else heads.forEach((h,i)=>field(x.c,i,g,null,h))
 }
-function adder(p,list,heads){const b=el('button',{type:'button',textContent:'+ আরেকটা যোগ করুন'},p);b.onclick=()=>{const x={on:true,c:heads.map(()=>'')};list.push(x);block(x,p,heads,'নতুন');p.appendChild(b);draw()}}
+function adder(p,list,heads){const b=el('button',{type:'button',textContent:'+ আরেকটা যোগ করুন'},p);b.onclick=()=>{const x={on:true,u:heads===AH?'m':'',c:heads.map(()=>'')};list.push(x);block(x,p,heads,'নতুন');p.appendChild(b);draw()}}
 const hd=el('fieldset',{},$('#cvf'));el('legend',{textContent:'উপরের অংশ'},hd);C.head.forEach(f=>line(f,hd));
 field(C.obj,'v',group('CAREER OBJECTIVE',C.obj),'textarea','Career objective');
 const ps=group('PERSONAL DETAILS',C.per);C.per.f.forEach(f=>line(f,ps));
-const as=group('ACADEMIC QUALIFICATIONS',C.aca);C.aca.f.forEach(x=>block(x,as,AH,x.u?(x.u==='b'?'Bachelor':'Masters'):x.c[0]||'আরেকটা'));adder(as,C.aca.f,AH);
+const as=group('ACADEMIC QUALIFICATIONS',C.aca);C.aca.f.forEach(x=>block(x,as,AH,x.u?'ইউনিভার্সিটি':x.c[0]||'আরেকটা'));adder(as,C.aca.f,AH);
 field(C.lang,'v',group('LANGUAGE SKILLS',C.lang),'textarea','Language skills');
 C.tabs.forEach(t=>{const s=group(t.t,t);t.r.forEach((x,i)=>block(x,s,t.h,'সারি '+(i+1)));adder(s,t.r,t.h)});
 field(C.dec,'v',group('DECLARATION',C.dec),'textarea','Declaration');
@@ -351,7 +375,7 @@ function gallery(){
  add('bio','জীবন বৃত্তান্ত','বাংলা বায়োডাটা','bio','<div class="top"><h2>জীবন বৃত্তান্ত</h2></div>'+['নাম','পিতার নাম','মাতার নাম','জন্ম তারিখ','বর্তমান ঠিকানা','মোবাইল নম্বর'].map(l=>'<div class="i"><b>'+l+'</b><span>:</span><span>……</span></div>').join(''));
 }
 /* ---- বাংলা / English ---- */
-const EN={'বিশ্ববিদ্যালয়ের নাম':'University name','👁 প্রিভিউ দেখুন':'👁 See preview','CV ও জীবন বৃত্তান্ত, সব এক খামারে। পছন্দের ডিজাইনে ট্যাপ করুন।':'CVs and biodata, all in one place. Tap a design you like.','🌾 CV Khamar (সিভি খামার)':'🌾 CV Khamar','চাকরির CV':'Job CV','জীবন বৃত্তান্ত':'Biodata','অফিস ও কোম্পানির চাকরি':'Office and company jobs','ছাত্র ও ফ্রেশার':'Students and freshers','অভিজ্ঞদের জন্য, সহজ গঠন':'For experienced people, simple layout','সাফল্য তুলে ধরতে':'Shows your achievements','ছবি সহ রঙিন':'Colourful, with photo','বাংলা বায়োডাটা':'Bangla biodata','তথ্য লিখুন। যেটায় টিক থাকবে শুধু সেটাই PDF-এ আসবে, খালি ঘর বাদ যাবে।':'Fill in your details. Only ticked fields go into the PDF; empty ones are left out.','ছবি':'Photo','ছবি দেখাও':'Show photo','ছবির সাইজ':'Photo size','ছবি সরান':'Remove photo','লেখার সাইজ':'Text size','ছোট / বড়':'Small / large','ব্যক্তিগত তথ্য':'Personal details','+ নতুন ঘর যোগ করুন':'+ Add a new field','ঘরের নাম':'Field name','শিক্ষাগত যোগ্যতা':'Education','অন্যান্য (প্রতি লাইনে একটা)':'Other (one per line)','কাজের অভিজ্ঞতা':'Work experience','দক্ষতা':'Skills','ভাষা':'Languages','অতিরিক্ত তথ্য':'Additional information','স্বাক্ষরের জায়গা':'Signature space','PDF ডাউনলোড করুন':'Download PDF','CV ইংরেজিতে লিখুন।':'Write your CV in English.','উপরের অংশ':'Header details','Signature ও Date':'Signature and date','+ আরেকটা যোগ করুন':'+ Add another','এন্ট্রি':'Entry','আরেকটা':'Another','নতুন':'New','বেছে নিন':'Choose','PDF তৈরি হচ্ছে…':'Making your PDF…','PDF তৈরি হয়েছে।':'Your PDF is ready.','PDF সেভ হয়নি। আবার বোতাম চাপুন।':'PDF was not saved. Press the button again.','ছবিটা খোলা যায়নি। JPG বা PNG দিন।':'Could not open the photo. Use JPG or PNG.','যে পেজ খুলবে সেখানে “Save as PDF” বেছে নিন। না খুললে সাইটটি Chrome-এ খুলুন।':'Choose “Save as PDF” on the screen that opens. If nothing opens, use Chrome.','আগে নিজের নাম লিখুন।':'Type your name first.',
+const EN={'ইউনিভার্সিটি':'University','+ আরেকটা ডিগ্রি':'+ Add a degree','বিশ্ববিদ্যালয়ের নাম':'University name','👁 প্রিভিউ দেখুন':'👁 See preview','CV ও জীবন বৃত্তান্ত, সব এক খামারে। পছন্দের ডিজাইনে ট্যাপ করুন।':'CVs and biodata, all in one place. Tap a design you like.','🌾 CV Khamar (সিভি খামার)':'🌾 CV Khamar','চাকরির CV':'Job CV','জীবন বৃত্তান্ত':'Biodata','অফিস ও কোম্পানির চাকরি':'Office and company jobs','ছাত্র ও ফ্রেশার':'Students and freshers','অভিজ্ঞদের জন্য, সহজ গঠন':'For experienced people, simple layout','সাফল্য তুলে ধরতে':'Shows your achievements','ছবি সহ রঙিন':'Colourful, with photo','বাংলা বায়োডাটা':'Bangla biodata','তথ্য লিখুন। যেটায় টিক থাকবে শুধু সেটাই PDF-এ আসবে, খালি ঘর বাদ যাবে।':'Fill in your details. Only ticked fields go into the PDF; empty ones are left out.','ছবি':'Photo','ছবি দেখাও':'Show photo','ছবির সাইজ':'Photo size','ছবি সরান':'Remove photo','লেখার সাইজ':'Text size','ছোট / বড়':'Small / large','ব্যক্তিগত তথ্য':'Personal details','+ নতুন ঘর যোগ করুন':'+ Add a new field','ঘরের নাম':'Field name','শিক্ষাগত যোগ্যতা':'Education','অন্যান্য (প্রতি লাইনে একটা)':'Other (one per line)','কাজের অভিজ্ঞতা':'Work experience','দক্ষতা':'Skills','ভাষা':'Languages','অতিরিক্ত তথ্য':'Additional information','স্বাক্ষরের জায়গা':'Signature space','PDF ডাউনলোড করুন':'Download PDF','CV ইংরেজিতে লিখুন।':'Write your CV in English.','উপরের অংশ':'Header details','Signature ও Date':'Signature and date','+ আরেকটা যোগ করুন':'+ Add another','এন্ট্রি':'Entry','আরেকটা':'Another','নতুন':'New','বেছে নিন':'Choose','PDF তৈরি হচ্ছে…':'Making your PDF…','PDF তৈরি হয়েছে।':'Your PDF is ready.','PDF সেভ হয়নি। আবার বোতাম চাপুন।':'PDF was not saved. Press the button again.','ছবিটা খোলা যায়নি। JPG বা PNG দিন।':'Could not open the photo. Use JPG or PNG.','যে পেজ খুলবে সেখানে “Save as PDF” বেছে নিন। না খুললে সাইটটি Chrome-এ খুলুন।':'Choose “Save as PDF” on the screen that opens. If nothing opens, use Chrome.','আগে নিজের নাম লিখুন।':'Type your name first.',
 'নাম':'Name','পিতার নাম':'Father’s name','মাতার নাম':'Mother’s name','জন্ম তারিখ':'Date of birth','ধর্ম':'Religion','বর্তমান ঠিকানা':'Present address','স্থায়ী ঠিকানা':'Permanent address','লিঙ্গ':'Gender','বৈবাহিক অবস্থা':'Marital status','রক্তের গ্রুপ':'Blood group','জাতীয়তা':'Nationality','এনআইডি নম্বর':'NID number','উচ্চতা ও ওজন':'Height and weight','মোবাইল নম্বর':'Mobile number','ইমেইল':'Email','পরীক্ষার নাম':'Exam','প্রতিষ্ঠান':'Institution','বোর্ড/বিভাগ':'Board/Group','সাল':'Year','ফলাফল':'Result','স্নাতক / ডিগ্রি':'Bachelor / Degree','স্নাতকোত্তর':'Masters','এসএসসি (SSC)':'SSC','এইচএসসি (HSC)':'HSC','ইসলাম':'Islam','হিন্দু':'Hindu','বৌদ্ধ':'Buddhist','খ্রিস্টান':'Christian','পুরুষ':'Male','মহিলা':'Female','অন্যান্য':'Other','অবিবাহিত':'Unmarried','বিবাহিত':'Married'};
 let LANG='bn',SAMPLE=false;
 try{LANG=localStorage.getItem('lang')||'bn'}catch(e){}
@@ -455,7 +479,7 @@ $('#dl').onclick=async()=>{
   pages.forEach((pg,n)=>{
    const p=el('canvas',{width:cv.width,height:2246}),x=p.getContext('2d');
    x.fillStyle='#fff';x.fillRect(0,0,p.width,p.height);
-   if(c.classList.contains('t-modern')){x.fillStyle='#0d6b63';x.fillRect(0,0,500,p.height)}
+   if(c.classList.contains('t-modern')){x.fillStyle='#14284f';x.fillRect(0,0,500,p.height)}
    if(pg.h)x.drawImage(cv,0,pg.y*2,cv.width,pg.h*2,0,pg.gap*2,cv.width,pg.h*2);
    if(sig&&n===pages.length-1)x.drawImage(cv,0,sy*2,cv.width,sh*2,0,at*2,cv.width,sh*2);
    if(n)pdf.addPage();
