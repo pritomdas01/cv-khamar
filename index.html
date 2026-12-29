@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CV Khamar (সিভি খামার)</title>
 <meta name="claude:search" content="Bengali biodata and CV maker. Fill in your details, tick which fields to include, add a photo, and download the result as a PDF. Also known as jibon brittanto maker.">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif:wght@400;700&family=EB+Garamond:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif:wght@400;700&family=EB+Garamond:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;--bg:#e9eef4;--card:#fff;--ink:#14202e;--line:#c5d0dd;--ac:#14599c;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101720;--card:#19232f;--ink:#e6edf5;--line:#344456;--ac:#6fb1f0;color-scheme:dark}}
@@ -26,7 +26,9 @@ input[type=checkbox]{width:17px;height:17px;flex:none;accent-color:var(--ac)}
 .ed{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
 .ed .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 button[aria-pressed=true]{background:var(--ac);color:var(--card)}
-:is(#sheet,.sheet).cv{font-family:'Noto Serif',serif}
+:is(#sheet,.sheet).cv{font-family:'Noto Serif','Noto Serif Bengali',serif}
+:is(#sheet,.sheet).bio{font-family:'Noto Sans Bengali',sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cvh{display:flex;gap:20px;min-height:130px}.cvh img{object-fit:cover;flex:none;border:2px solid #222}
 .ct{flex:1;text-align:center;font-weight:700;font-size:1.7em;line-height:1.45}.ct small{font-size:.85em}
 .hd{font-weight:700;margin-top:12px}
@@ -57,7 +59,7 @@ header{text-align:center;padding:20px 16px 0}header h1{font-size:30px;color:var(
 .card small{font-weight:400}
 .th{width:156px;height:220px;overflow:hidden;position:relative;border:1px solid #ccc;background:#fff;margin-bottom:6px;pointer-events:none;text-align:left;font-weight:400}
 .th>div{position:absolute;left:0;top:0;transform:scale(.1965)}
-:is(#sheet,.sheet).t{font-family:Arial,'Noto Sans Bengali',sans-serif;padding:52px 56px;line-height:1.5;font-size:14px;display:block;color:#111}
+:is(#sheet,.sheet).t{font-family:Arimo,'Noto Sans Bengali',sans-serif;padding:52px 56px;line-height:1.5;font-size:14px;display:block;color:#111}
 .t .nm{font-size:2em;font-weight:700;text-transform:uppercase;line-height:1.2}.t .jt{font-weight:700;font-size:1.15em;text-transform:uppercase}
 .t .ch{text-align:center}.t .cl{border-block:1px solid #333;padding:6px;margin:10px 0 14px}
 .t h3{font-size:1.02em;text-transform:uppercase;border-bottom:1px solid #444;margin:16px 0 8px;padding-bottom:3px}
@@ -73,8 +75,43 @@ header{text-align:center;padding:20px 16px 0}header h1{font-size:30px;color:var(
 .t-modern .mn{padding:36px 30px;min-width:0}.t-modern .mn h3{color:#0d6b63;border-color:#0d6b63}
 .bio td:nth-child(4){white-space:nowrap}
 #lang{float:right;padding:4px 12px}
-#wrap{position:relative}#wrap.sample::after{content:attr(data-note);position:absolute;top:8px;left:8px;right:8px;background:#fff3c4;color:#4a3b00;padding:4px 10px;border-radius:6px;text-align:center;font-size:13px}
+#wrap{position:relative}#wrap.sample::after{content:attr(data-note);position:absolute;top:8px;left:8px;right:8px;background:#dcf7e9;color:#0f3d2e;padding:4px 10px;border-radius:6px;text-align:center;font-size:13px}
 #print{display:none}
+header{background:linear-gradient(#0f3d2e,#17573f);color:#eaf3e4;padding:30px 16px 26px;border-bottom:5px solid #4fd69c}
+header h1{color:#9af0c6;font-size:clamp(28px,7vw,44px);line-height:1.3}
+#lang{color:#9af0c6;border-color:#9af0c6}
+:root{--bg:#eef3e9;--ac:#17694a;--line:#c8d6c4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1712;--card:#18241d;--ac:#6fcf9f;--line:#31473a}}
+.card{border-radius:12px;transition:transform .2s}
+.card:hover{transform:translateY(-6px) rotate(-1deg)}
+.card:active{transform:scale(.96)}
+.card[aria-pressed=true]{border-color:#4fd69c;position:relative}
+.card[aria-pressed=true]::after{content:'✓';position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;background:#4fd69c;color:#173;font-weight:700}
+#gal{padding-top:22px;scroll-snap-type:x proximity}.card{scroll-snap-align:start}
+fieldset{border:1px solid var(--line);border-radius:12px}
+legend{cursor:pointer;margin:0}
+legend::after{content:'▾';float:right;transition:transform .2s}
+fieldset.closed>legend::after{transform:rotate(-90deg)}
+fieldset.closed>:not(legend){display:none}
+input[type=text]:focus,textarea:focus,select:focus{outline:2px solid #4fd69c;border-color:transparent}
+#bar{margin-bottom:12px;font-size:14px}
+#bar span{display:block;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+#fill{display:block;height:100%;width:0;background:#4fd69c;transition:width .3s}
+#dl{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:12px}
+#peek{display:none}
+@media(max-width:899px){#peek{display:block;position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:5;background:#4fd69c;border-color:#4fd69c;color:#16261c;border-radius:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+button{position:relative;transition:transform .12s,filter .2s}
+button:hover{filter:brightness(1.08)}button:active{transform:scale(.95)}
+.card{overflow:visible}
+.rip{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#4fd69c;pointer-events:none;animation:rip .5s forwards}
+@keyframes rip{to{transform:scale(9);opacity:0}}
+input.ok,textarea.ok{border-color:#2fae78;box-shadow:inset 4px 0 0 #2fae78}
+.pop{animation:pop .5s}
+@keyframes pop{50%{box-shadow:0 0 0 5px #4fd69c}}
+.bit{position:fixed;top:-12px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(600deg)}}
+@media(prefers-reduced-motion:reduce){.rip,.bit{display:none}.pop{animation:none}}
 @media print{
  @page{size:A4;margin:12mm 0}
  body>*:not(#print){display:none!important}
@@ -93,7 +130,7 @@ header{text-align:center;padding:20px 16px 0}header h1{font-size:30px;color:var(
 <div id="gal"></div>
 <main>
 <div>
-<p><button type="button" id="tBio">জীবন বৃত্তান্ত</button> <button type="button" id="tCv">CV</button></p>
+<div id="bar"><b id="now"></b><span><i id="fill"></i></span></div>
 <p>তথ্য লিখুন। যেটায় টিক থাকবে শুধু সেটাই PDF-এ আসবে, খালি ঘর বাদ যাবে।</p>
 <fieldset><legend>ছবি</legend>
 <div class="r"><label><input type="checkbox" id="onPhoto" checked>ছবি দেখাও</label><input type="file" id="photo" accept="image/*"></div>
@@ -110,18 +147,22 @@ header{text-align:center;padding:20px 16px 0}header h1{font-size:30px;color:var(
 <button id="dl" type="button">PDF ডাউনলোড করুন</button>
 <div id="msg" role="status"></div>
 </div>
+<button type="button" id="peek">👁 প্রিভিউ দেখুন</button>
 <div id="wrap"><div id="sheet"></div></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const $=s=>document.querySelector(s);
+/* ইউনিভার্সিটির ঘর: শুধু ডিগ্রি, ইউনিভার্সিটি, ডিপার্টমেন্ট, CGPA। drop = বাদ যাওয়া ইনডেক্স */
+function uni(x,names,drop){const k=names.indexOf(x.c[0]);if(k<0)return;x.u=k%2?'m':'b';x.c[0]='';drop.forEach(i=>x.c[i]='')}
+const UPH=u=>[u==='b'?'Degree: BSc (Engg) in Computer Science / BBA in Marketing':'Degree: MSc in Computer Science / MBA in Marketing','University name','Department / Faculty','CGPA'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* ---- demo data: কাল্পনিক, শুধু দেখানোর জন্য ---- */
 const DEMO=location.hash==='#demo';
 function avatar(){const c=document.createElement('canvas');c.width=420;c.height=520;const x=c.getContext('2d');x.fillStyle='#9fc0e0';x.fillRect(0,0,420,520);x.fillStyle='#33475b';x.beginPath();x.arc(210,200,95,0,7);x.fill();x.beginPath();x.ellipse(210,520,170,190,0,0,7);x.fill();return c.toDataURL('image/jpeg')}
 const ADDR='Chattogram Cantonment, Chattogram',PHONE='01XXXXXXXXX',MAIL='messi.demo@example.com';
-const EDU=[['Junior School Certificate (JSC)','Chattogram Cantonment Public School','2014','Chattogram','','5.00'],['Secondary School Certificate (SSC)','Chattogram Cantonment Public School','2016','Chattogram','Business Studies','5.00'],['Higher Secondary Certificate (HSC)','Dhaka College','2018','Dhaka','Business Studies','5.00'],['BBA in Marketing','University of Dhaka','2022','','','3.75'],['MBA in Marketing','University of Dhaka','2024','','','3.80']];
+const EDU=[['Junior School Certificate (JSC)','Chattogram Cantonment Public School','2014','Chattogram','','5.00'],['Secondary School Certificate (SSC)','Chattogram Cantonment Public School','2016','Chattogram','Business Studies','5.00'],['Higher Secondary Certificate (HSC)','Dhaka College','2018','Dhaka','Business Studies','5.00'],['BBA in Marketing','University of Dhaka','','','Marketing','3.75'],['MBA in Marketing','University of Dhaka','','','Marketing','3.80']];
 function fillBio(S){
  const v={'নাম':'Lionel Messi','পিতার নাম':'Robert Messi','মাতার নাম':'Maria Messi','জন্ম তারিখ':'10-05-1999','ধর্ম':'খ্রিস্টান','বর্তমান ঠিকানা':ADDR,'স্থায়ী ঠিকানা':ADDR,'লিঙ্গ':'পুরুষ','বৈবাহিক অবস্থা':'অবিবাহিত','রক্তের গ্রুপ':'O+','জাতীয়তা':'বাংলাদেশি','এনআইডি নম্বর':'XXXXXXXXXX','উচ্চতা ও ওজন':'5\'7", 68 kg','মোবাইল নম্বর':PHONE,'ইমেইল':MAIL};
  S.info.forEach(f=>f.v=v[f.l]||'');
@@ -133,7 +174,7 @@ function fillBio(S){
 function fillCv(C){
  const h=['Lionel Messi',ADDR,PHONE,MAIL];C.head.forEach((f,i)=>{f.v=h[i];f.on=true});
  const p=['Lionel Messi','Robert Messi','Maria Messi',ADDR,ADDR,'10-05-1999','Bangladeshi','Christian','Unmarried'];C.per.f.forEach((f,i)=>{f.v=p[i];f.on=true});
- C.aca.f=EDU.map(c=>({on:true,c:[...c]}));
+ C.aca.f=EDU.map((c,i)=>({on:true,u:i<3?'':i<4?'b':'m',c:[...c]}));
  const t=[[['Digital Marketing','Social Media Campaign','Demo Training Institute','2023','Yes'],['Office Application','Report Automation','Demo Training Institute','2022','Yes']],[['Driving License','Light','Yes']],[['Demo Company Ltd.','Two Years']]];
  C.tabs.forEach((tb,i)=>tb.r=t[i].map(c=>({on:true,c})));
  C.tabs[1].t='LICENSE';
@@ -147,9 +188,10 @@ function demoX(){
 const KEY='biodata-v1';
 let S={photo:'',onPhoto:true,
 info:['নাম','পিতার নাম','মাতার নাম','জন্ম তারিখ','ধর্ম','বর্তমান ঠিকানা','স্থায়ী ঠিকানা','লিঙ্গ','বৈবাহিক অবস্থা','রক্তের গ্রুপ','জাতীয়তা','এনআইডি নম্বর','উচ্চতা ও ওজন','মোবাইল নম্বর','ইমেইল'].map(l=>({l,v:l==='জাতীয়তা'?'বাংলাদেশি':'',on:true})),
-edu:['এসএসসি (SSC)','এইচএসসি (HSC)','স্নাতক / ডিগ্রি','স্নাতকোত্তর'].map((n,i)=>({on:i<2,c:[n,'','','','']})),
+edu:['এসএসসি (SSC)','এইচএসসি (HSC)','স্নাতক / ডিগ্রি','স্নাতকোত্তর'].map((n,i)=>({on:true,c:[n,'','','','']})),
 more:['কাজের অভিজ্ঞতা','দক্ষতা','ভাষা','অতিরিক্ত তথ্য'].map((l,i)=>({l,v:'',on:i<2})),sign:true};
 if(DEMO)fillBio(S);else try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.info)S=o}catch(e){}
+S.edu.forEach(x=>uni(x,['স্নাতক / ডিগ্রি','স্নাতকোত্তর'],[3]));
 const OPT={'ধর্ম':['ইসলাম','হিন্দু','বৌদ্ধ','খ্রিস্টান'],'লিঙ্গ':['পুরুষ','মহিলা','অন্যান্য'],'বৈবাহিক অবস্থা':['অবিবাহিত','বিবাহিত'],'রক্তের গ্রুপ':['A+','A-','B+','B-','AB+','AB-','O+','O-']};
 const EH=['পরীক্ষার নাম','প্রতিষ্ঠান','বোর্ড/বিভাগ','সাল','ফলাফল'];
 
@@ -165,8 +207,8 @@ function infoRow(f){
 S.info.forEach(infoRow);
 $('#add').onclick=()=>{const f={l:'',v:'',on:true,custom:true};S.info.push(f);infoRow(f)};
 S.edu.forEach(x=>{
- const d=el('div',{className:'ed'},$('#edu')),lab=el('label',{className:'r'},d);check(x,'on',lab);el('span',{textContent:x.c[0]},lab);
- const g=el('div',{className:'g'},d);EH.forEach((h,i)=>field(x.c,i,g,null,h))
+ const d=el('div',{className:'ed'},$('#edu')),lab=el('label',{className:'r'},d);check(x,'on',lab);el('span',{textContent:x.u?(x.u==='b'?'স্নাতক / ডিগ্রি':'স্নাতকোত্তর'):x.c[0]},lab);
+ const g=el('div',{className:'g'},d);if(x.u)[0,1,2,4].forEach((i,n)=>field(x.c,i,g,null,UPH(x.u)[n]));else EH.forEach((h,i)=>field(x.c,i,g,null,h))
 });
 S.more.forEach(m=>{const lab=el('label',{className:'r'},$('#more'));check(m,'on',lab);el('span',{textContent:m.l},lab);field(m,'v',$('#more'),'textarea',m.l)});
 const sl=el('label',{className:'r'},$('#more'));check(S,'sign',sl);el('span',{textContent:'স্বাক্ষরের জায়গা'},sl);
@@ -188,29 +230,32 @@ const tb=(t,h,n)=>({t,h,on:true,r:Array.from({length:n},()=>({on:true,c:h.map(()
 let C={mode:'bio',head:rows(['Name','Address','Phone','Email']),
 obj:{on:true,v:'I want to prove myself as a quick learner and hard-working person, and to build my career in an organization where my contribution will be valued.'},
 per:{on:true,f:rows(['Name','Father’s Name','Mother’s Name','Present Address','Permanent Address','Date of Birth','Nationality','Religion','Marital Status'])},
-aca:{on:true,f:['Junior School Certificate (JSC)','Secondary School Certificate (SSC)','Higher Secondary Certificate (HSC)',''].map((n,i)=>({on:i<2,c:[n,'','','','','']}))},
+aca:{on:true,f:['Junior School Certificate (JSC)','Secondary School Certificate (SSC)','Higher Secondary Certificate (HSC)','Bachelor (Honours)','Masters'].map((n,i)=>({on:true,c:[n,'','','','','']}))},
 lang:{on:true,v:'Excellent in reading, writing and speaking Bengali.\nGood in reading, writing and listening to English.'},
 tabs:[tb('TECHNICAL SKILLS',['Course Name','Project Name','Institute','Year','Certificate'],3),tb('ELECTRICAL LICENSE',['License','Class','Certificate'],1),tb('JOB EXPERIENCE',['Company','Year/Months'],1)],
 dec:{on:true,v:'I declare that all the information included here is true to my knowledge. If required, these can be supported by appropriate certificates.'},sign:true};
 if(DEMO)fillCv(C);else try{const o=JSON.parse(localStorage.getItem('cv-v2'));if(o&&o.tabs)C=o}catch(e){}
+C.aca.f=C.aca.f.filter(x=>x.u||x.c.some(v=>v.trim()));
+C.aca.f.forEach(x=>uni(x,['Bachelor (Honours)','Masters'],[2,3]));
+['b','m'].forEach(u=>{if(!C.aca.f.some(x=>x.u===u))C.aca.f.push({on:true,u,c:['','','','','','']})});
+S.edu.forEach(x=>{if(!x.c.slice(x.u?0:1).some(v=>v.trim()))x.on=true});
 const AH=['Name of Exam','Institution','Passing Year','Board','Group','Result'];
 function group(title,o){const s=el('fieldset',{},$('#cvf')),lg=el('legend',{},s),lab=el('label',{className:'r'},lg);check(o,'on',lab);el('span',{textContent:title},lab);return s}
 function line(f,p){const r=el('div',{className:'r'},p),lab=el('label',{},r);check(f,'on',lab);el('span',{textContent:f.l},lab);field(f,'v',r)}
 function block(x,p,heads,title){
  const d=el('div',{className:'ed'},p),lab=el('label',{className:'r'},d);check(x,'on',lab);el('span',{textContent:title},lab);
- const g=el('div',{className:'g'},d);heads.forEach((h,i)=>field(x.c,i,g,null,h))
+ const g=el('div',{className:'g'},d);if(x.u)[0,1,4,5].forEach((i,n)=>field(x.c,i,g,null,UPH(x.u)[n]));else heads.forEach((h,i)=>field(x.c,i,g,null,h))
 }
 function adder(p,list,heads){const b=el('button',{type:'button',textContent:'+ আরেকটা যোগ করুন'},p);b.onclick=()=>{const x={on:true,c:heads.map(()=>'')};list.push(x);block(x,p,heads,'নতুন');p.appendChild(b);draw()}}
 const hd=el('fieldset',{},$('#cvf'));el('legend',{textContent:'উপরের অংশ'},hd);C.head.forEach(f=>line(f,hd));
 field(C.obj,'v',group('CAREER OBJECTIVE',C.obj),'textarea','Career objective');
 const ps=group('PERSONAL DETAILS',C.per);C.per.f.forEach(f=>line(f,ps));
-const as=group('ACADEMIC QUALIFICATIONS',C.aca);C.aca.f.forEach(x=>block(x,as,AH,x.c[0]||'আরেকটা'));adder(as,C.aca.f,AH);
+const as=group('ACADEMIC QUALIFICATIONS',C.aca);C.aca.f.forEach(x=>block(x,as,AH,x.u?(x.u==='b'?'Bachelor':'Masters'):x.c[0]||'আরেকটা'));adder(as,C.aca.f,AH);
 field(C.lang,'v',group('LANGUAGE SKILLS',C.lang),'textarea','Language skills');
 C.tabs.forEach(t=>{const s=group(t.t,t);t.r.forEach((x,i)=>block(x,s,t.h,'সারি '+(i+1)));adder(s,t.r,t.h)});
 field(C.dec,'v',group('DECLARATION',C.dec),'textarea','Declaration');
 const sg=el('label',{className:'r'},$('#cvf'));check(C,'sign',sg);el('span',{textContent:'Signature ও Date'},sg);
-function mode(m){C.mode=m;$('#bio').hidden=m!=='bio';$('#cv').hidden=m!=='cv';$('#tBio').setAttribute('aria-pressed',m==='bio');$('#tCv').setAttribute('aria-pressed',m==='cv');draw()}
-$('#tBio').onclick=()=>mode('bio');$('#tCv').onclick=()=>mode('cv');
+function mode(m){C.mode=m;$('#bio').hidden=m!=='bio';$('#cv').hidden=m!=='cv';draw()}
 function drawCv(){
  const head=C.head.filter(f=>f.on&&f.v.trim()),name=head.find(f=>f.l==='Name');
  const bar=t=>'<h3>'+t+' :'+'</h3>',pair=(l,v)=>'<div class="i"><span>'+esc(l)+'</span><span>:</span><span>'+esc(v)+'</span></div>',lines=v=>v.split('\n').filter(t=>t.trim()).map(t=>'<p>'+esc(t)+'</p>').join('');
@@ -218,8 +263,8 @@ function drawCv(){
  if(C.obj.on&&C.obj.v.trim())h+=bar('CAREER OBJECTIVE')+lines(C.obj.v);
  const per=C.per.f.filter(f=>f.on&&f.v.trim());
  if(C.per.on&&per.length)h+=bar('PERSONAL DETAILS')+per.map(f=>pair(f.l,f.v)).join('');
- const aca=C.aca.f.filter(x=>x.on&&x.c.slice(1).some(v=>v.trim()));
- if(C.aca.on&&aca.length)h+=bar('ACADEMIC QUALIFICATIONS')+aca.map(x=>'<div class="ab">'+x.c.map((v,i)=>v.trim()?pair(AH[i],v):'').join('')+'</div>').join('');
+ const aca=C.aca.f.filter(x=>x.on&&x.c.slice(x.u?0:1).some(v=>v.trim()));
+ if(C.aca.on&&aca.length)h+=bar('ACADEMIC QUALIFICATIONS')+aca.map(x=>'<div class="ab">'+x.c.map((v,i)=>v.trim()?pair(x.u?['Degree','University','','','Department / Faculty','CGPA'][i]:AH[i],v):'').join('')+'</div>').join('');
  if(C.lang.on&&C.lang.v.trim())h+=bar('LANGUAGE SKILLS')+lines(C.lang.v);
  C.tabs.forEach(t=>{
   const r=t.r.filter(x=>x.on&&x.c.some(v=>v.trim()));if(!t.on||!r.length)return;
@@ -260,8 +305,8 @@ function tplHtml(t,D,pic){
  const row=(a,b,c,d)=>'<div class="en"><div class="er"><b>'+esc(a)+'</b><b>'+esc(b)+'</b></div>'+(c?'<div>'+esc(c)+'</div>':'')+(d?list(d):'')+'</div>';
  const er=X.exp.on?X.exp.r.filter(x=>x.on&&(x.t+x.o+x.b).trim()):[];
  const exp=er.length?h3(t==='student'?'Experience and Projects':t==='modern'?'Employment History':'Work Experience')+er.map(x=>row(x.t,x.d,x.o,x.b)).join(''):'';
- const ar=D.aca.on?D.aca.f.filter(x=>x.on&&x.c.slice(1).some(a=>a.trim())):[];
- const edu=ar.length?h3('Education')+ar.map(x=>row([x.c[0],x.c[4]].filter(a=>a).join(', ')+(x.c[5]?' (GPA '+x.c[5]+')':''),x.c[2],[x.c[1],x.c[3]].filter(a=>a).join(', '),'')).join(''):'';
+ const ar=D.aca.on?D.aca.f.filter(x=>x.on&&x.c.slice(x.u?0:1).some(a=>a.trim())):[];
+ const edu=ar.length?h3('Education')+ar.map(x=>row([x.c[0],x.c[4]].filter(a=>a).join(', ')+(x.c[5]?' ('+(x.u?'CGPA ':'GPA ')+x.c[5]+')':''),x.c[2],[x.c[1],x.c[3]].filter(a=>a).join(', '),'')).join(''):'';
  const sum=v(X.sum)?'<p>'+esc(v(X.sum))+'</p>':'',lang=D.lang.on?D.lang.v.trim():'';
  const skills=v(X.skills),ach=v(X.ach),train=v(X.train),extra=v(X.extra);
  const sk=title=>skills?h3(title)+'<div class="cols">'+list(skills)+'</div>':'';
@@ -305,15 +350,8 @@ function gallery(){
  });
  add('bio','জীবন বৃত্তান্ত','বাংলা বায়োডাটা','bio','<div class="top"><h2>জীবন বৃত্তান্ত</h2></div>'+['নাম','পিতার নাম','মাতার নাম','জন্ম তারিখ','বর্তমান ঠিকানা','মোবাইল নম্বর'].map(l=>'<div class="i"><b>'+l+'</b><span>:</span><span>……</span></div>').join(''));
 }
-function printText(){
- let p=$('#print');p&&p.remove();p=el('div',{id:'print'},document.body);
- const c=$('#sheet').cloneNode(true);c.style.cssText='font-size:'+S.fs+'px';p.appendChild(c);
- window.goatcounter&&goatcounter.count&&goatcounter.count({path:'cv-download',event:true});
- $('#msg').textContent='যে পেজ খুলবে সেখানে “Save as PDF” বেছে নিন। না খুললে সাইটটি Chrome-এ খুলুন।';
- window.print()
-}
 /* ---- বাংলা / English ---- */
-const EN={'CV ও জীবন বৃত্তান্ত, সব এক খামারে। পছন্দের ডিজাইনে ট্যাপ করুন।':'CVs and biodata, all in one place. Tap a design you like.','🌾 CV Khamar (সিভি খামার)':'🌾 CV Khamar','চাকরির CV':'Job CV','জীবন বৃত্তান্ত':'Biodata','অফিস ও কোম্পানির চাকরি':'Office and company jobs','ছাত্র ও ফ্রেশার':'Students and freshers','অভিজ্ঞদের জন্য, সহজ গঠন':'For experienced people, simple layout','সাফল্য তুলে ধরতে':'Shows your achievements','ছবি সহ রঙিন':'Colourful, with photo','বাংলা বায়োডাটা':'Bangla biodata','তথ্য লিখুন। যেটায় টিক থাকবে শুধু সেটাই PDF-এ আসবে, খালি ঘর বাদ যাবে।':'Fill in your details. Only ticked fields go into the PDF; empty ones are left out.','ছবি':'Photo','ছবি দেখাও':'Show photo','ছবির সাইজ':'Photo size','ছবি সরান':'Remove photo','লেখার সাইজ':'Text size','ছোট / বড়':'Small / large','ব্যক্তিগত তথ্য':'Personal details','+ নতুন ঘর যোগ করুন':'+ Add a new field','ঘরের নাম':'Field name','শিক্ষাগত যোগ্যতা':'Education','অন্যান্য (প্রতি লাইনে একটা)':'Other (one per line)','কাজের অভিজ্ঞতা':'Work experience','দক্ষতা':'Skills','ভাষা':'Languages','অতিরিক্ত তথ্য':'Additional information','স্বাক্ষরের জায়গা':'Signature space','PDF ডাউনলোড করুন':'Download PDF','CV ইংরেজিতে লিখুন।':'Write your CV in English.','উপরের অংশ':'Header details','Signature ও Date':'Signature and date','+ আরেকটা যোগ করুন':'+ Add another','এন্ট্রি':'Entry','আরেকটা':'Another','নতুন':'New','বেছে নিন':'Choose','PDF তৈরি হচ্ছে…':'Making your PDF…','PDF তৈরি হয়েছে।':'Your PDF is ready.','PDF সেভ হয়নি। আবার বোতাম চাপুন।':'PDF was not saved. Press the button again.','ছবিটা খোলা যায়নি। JPG বা PNG দিন।':'Could not open the photo. Use JPG or PNG.','যে পেজ খুলবে সেখানে “Save as PDF” বেছে নিন। না খুললে সাইটটি Chrome-এ খুলুন।':'Choose “Save as PDF” on the screen that opens. If nothing opens, use Chrome.','আগে নিজের নাম লিখুন।':'Type your name first.',
+const EN={'বিশ্ববিদ্যালয়ের নাম':'University name','👁 প্রিভিউ দেখুন':'👁 See preview','CV ও জীবন বৃত্তান্ত, সব এক খামারে। পছন্দের ডিজাইনে ট্যাপ করুন।':'CVs and biodata, all in one place. Tap a design you like.','🌾 CV Khamar (সিভি খামার)':'🌾 CV Khamar','চাকরির CV':'Job CV','জীবন বৃত্তান্ত':'Biodata','অফিস ও কোম্পানির চাকরি':'Office and company jobs','ছাত্র ও ফ্রেশার':'Students and freshers','অভিজ্ঞদের জন্য, সহজ গঠন':'For experienced people, simple layout','সাফল্য তুলে ধরতে':'Shows your achievements','ছবি সহ রঙিন':'Colourful, with photo','বাংলা বায়োডাটা':'Bangla biodata','তথ্য লিখুন। যেটায় টিক থাকবে শুধু সেটাই PDF-এ আসবে, খালি ঘর বাদ যাবে।':'Fill in your details. Only ticked fields go into the PDF; empty ones are left out.','ছবি':'Photo','ছবি দেখাও':'Show photo','ছবির সাইজ':'Photo size','ছবি সরান':'Remove photo','লেখার সাইজ':'Text size','ছোট / বড়':'Small / large','ব্যক্তিগত তথ্য':'Personal details','+ নতুন ঘর যোগ করুন':'+ Add a new field','ঘরের নাম':'Field name','শিক্ষাগত যোগ্যতা':'Education','অন্যান্য (প্রতি লাইনে একটা)':'Other (one per line)','কাজের অভিজ্ঞতা':'Work experience','দক্ষতা':'Skills','ভাষা':'Languages','অতিরিক্ত তথ্য':'Additional information','স্বাক্ষরের জায়গা':'Signature space','PDF ডাউনলোড করুন':'Download PDF','CV ইংরেজিতে লিখুন।':'Write your CV in English.','উপরের অংশ':'Header details','Signature ও Date':'Signature and date','+ আরেকটা যোগ করুন':'+ Add another','এন্ট্রি':'Entry','আরেকটা':'Another','নতুন':'New','বেছে নিন':'Choose','PDF তৈরি হচ্ছে…':'Making your PDF…','PDF তৈরি হয়েছে।':'Your PDF is ready.','PDF সেভ হয়নি। আবার বোতাম চাপুন।':'PDF was not saved. Press the button again.','ছবিটা খোলা যায়নি। JPG বা PNG দিন।':'Could not open the photo. Use JPG or PNG.','যে পেজ খুলবে সেখানে “Save as PDF” বেছে নিন। না খুললে সাইটটি Chrome-এ খুলুন।':'Choose “Save as PDF” on the screen that opens. If nothing opens, use Chrome.','আগে নিজের নাম লিখুন।':'Type your name first.',
 'নাম':'Name','পিতার নাম':'Father’s name','মাতার নাম':'Mother’s name','জন্ম তারিখ':'Date of birth','ধর্ম':'Religion','বর্তমান ঠিকানা':'Present address','স্থায়ী ঠিকানা':'Permanent address','লিঙ্গ':'Gender','বৈবাহিক অবস্থা':'Marital status','রক্তের গ্রুপ':'Blood group','জাতীয়তা':'Nationality','এনআইডি নম্বর':'NID number','উচ্চতা ও ওজন':'Height and weight','মোবাইল নম্বর':'Mobile number','ইমেইল':'Email','পরীক্ষার নাম':'Exam','প্রতিষ্ঠান':'Institution','বোর্ড/বিভাগ':'Board/Group','সাল':'Year','ফলাফল':'Result','স্নাতক / ডিগ্রি':'Bachelor / Degree','স্নাতকোত্তর':'Masters','এসএসসি (SSC)':'SSC','এইচএসসি (HSC)':'HSC','ইসলাম':'Islam','হিন্দু':'Hindu','বৌদ্ধ':'Buddhist','খ্রিস্টান':'Christian','পুরুষ':'Male','মহিলা':'Female','অন্যান্য':'Other','অবিবাহিত':'Unmarried','বিবাহিত':'Married'};
 let LANG='bn',SAMPLE=false;
 try{LANG=localStorage.getItem('lang')||'bn'}catch(e){}
@@ -340,7 +378,7 @@ function render(){
  const pic=S.onPhoto&&S.photo;
  let h='<div class="top" style="min-height:'+(pic?130*S.ps-10:90)+'px"><h2>জীবন বৃত্তান্ত</h2>'+(pic?'<img alt="ছবি" style="width:'+105*S.ps+'px;height:'+130*S.ps+'px" src="'+esc(S.photo)+'">':'')+'</div>';
  S.info.filter(f=>f.on&&f.v.trim()).forEach(f=>h+='<div class="i"><b>'+esc(f.l)+'</b><span>:</span><span>'+esc(f.v)+'</span></div>');
- const ed=S.edu.filter(x=>x.on&&x.c.slice(1).some(v=>v.trim()));
+ const ed=S.edu.filter(x=>x.on&&x.c.slice(x.u?0:1).some(v=>v.trim()));
  if(ed.length){
   const cols=EH.map((_,i)=>i).filter(i=>ed.some(x=>x.c[i].trim()));
   h+='<h3>শিক্ষাগত যোগ্যতা</h3><table><tr>'+cols.map(i=>'<th>'+EH[i]+'</th>').join('')+'</tr>'+ed.map(x=>'<tr>'+cols.map(i=>'<td>'+esc(x.c[i])+'</td>').join('')+'</tr>').join('')+'</table>'
@@ -360,23 +398,46 @@ $('#lang').onclick=()=>{LANG=LANG==='en'?'bn':'en';try{localStorage.setItem('lan
 new MutationObserver(m=>m.forEach(r=>r.addedNodes.forEach(lang))).observe(document.body,{childList:true,subtree:true});
 mode(C.mode);lang(document.body);document.fonts&&document.fonts.ready.then(fit);
 
+document.querySelectorAll('fieldset').forEach(f=>{const l=f.querySelector(':scope>legend');l&&l.addEventListener('click',e=>{if(!e.target.closest('label'))f.classList.toggle('closed')})});
+$('#peek').onclick=()=>$('#wrap').scrollIntoView({behavior:'smooth'});
+function progress(){
+ const a=[...document.querySelectorAll((C.mode==='cv'?'#cv':'#bio')+' input[type=text]')].filter(e=>!e.closest('[hidden]'));
+ const n=a.filter(e=>e.value.trim()).length;
+ $('#fill').style.width=(a.length?n/a.length*100:0)+'%';
+ $('#now').textContent=LANG==='en'?n+' of '+a.length+' boxes filled':a.length+'টির মধ্যে '+n+'টি ঘর পূরণ হয়েছে';
+}
+['input','click'].forEach(t=>document.addEventListener(t,progress));
+progress();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ট্যাপ করলে ঢেউ */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect(),s=el('span',{className:'rip'},b);s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';setTimeout(()=>s.remove(),500)});
+/* কার্ড আঙুল/মাউসের দিকে কাত হবে */
+document.querySelectorAll('.card').forEach(c=>{
+ c.addEventListener('pointermove',e=>{if(calm)return;const r=c.getBoundingClientRect();c.style.transform='perspective(600px) rotateY('+((e.clientX-r.left)/r.width-.5)*14+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*14+'deg) translateY(-6px)'});
+ ['pointerleave','pointerup','pointercancel'].forEach(t=>c.addEventListener(t,()=>c.style.transform=''));
+ c.addEventListener('click',()=>{const w=$('#wrap');w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop')});
+});
+/* পূরণ করা ঘর সবুজ হবে */
+document.addEventListener('input',e=>{const t=e.target;if(t.matches('input[type=text],textarea'))t.classList.toggle('ok',!!t.value.trim())});
+document.querySelectorAll('input[type=text],textarea').forEach(t=>t.classList.toggle('ok',!!t.value.trim()));
+function party(){if(calm)return;for(let i=0;i<60;i++){const s=el('i',{className:'bit'},document.body);s.style.cssText='left:'+Math.random()*100+'vw;background:hsl('+Math.random()*360+' 75% 55%);animation-delay:'+Math.random()*.5+'s';setTimeout(()=>s.remove(),2500)}}
 let dls=null;
 if(window.claude&&claude.use)claude.use('downloads').then(d=>dls=d);
 $('#dl').onclick=async()=>{
  if(SAMPLE){$('#msg').textContent='আগে নিজের নাম লিখুন।';return}
- if(C.mode==='cv'&&(S.tpl||'job')!=='job')return printText();
  const b=$('#dl'),m=$('#msg');b.disabled=true;m.textContent='PDF তৈরি হচ্ছে…';
  const c=$('#sheet').cloneNode(true);c.removeAttribute('id');c.id='sheet';c.style.cssText='transform:none;position:absolute;left:-10000px;top:0;font-size:'+S.fs+'px';
  try{
+  await Promise.all(['Noto Sans Bengali','Noto Serif Bengali','Noto Serif','Arimo'].flatMap(f=>['400','700'].map(w=>document.fonts.load(w+' 16px "'+f+'"','Aঅ'))));
   await document.fonts.ready;
   document.body.appendChild(c);
-  const cv=await html2canvas(c,{scale:2,backgroundColor:'#fff'});
+  const cv=await html2canvas(c,{scale:2,backgroundColor:'#fff',windowWidth:1200});
   const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});
   const top=c.getBoundingClientRect().top,sig=c.querySelector('.sig');
   const box=e=>e.getBoundingClientRect();
   const H=Math.ceil(Math.max(...[...c.children].filter(e=>e!==sig).map(e=>box(e).bottom-top)))+4;
-  const atoms=[...c.querySelectorAll('.i,tr,li,p,h3,img,.ctc>div')].map(box);
-  const cuts=[...c.querySelectorAll('.i,tr,li,table,ul,p,.ctc>div')].map(e=>box(e).bottom-top).filter(v=>!atoms.some(r=>r.top-top<v-2&&r.bottom-top>v+2));
+  const atoms=[...c.querySelectorAll('.i,tr,li,p,h3,img,.en>div,.ci,h3')].map(box);
+  const cuts=[...c.querySelectorAll('.i,tr,li,table,ul,p,.en,.ci')].map(e=>box(e).bottom-top).filter(v=>!atoms.some(r=>r.top-top<v-2&&r.bottom-top>v+2));
   const pages=[];
   let y=0;
   while(y<H-2){
@@ -394,6 +455,7 @@ $('#dl').onclick=async()=>{
   pages.forEach((pg,n)=>{
    const p=el('canvas',{width:cv.width,height:2246}),x=p.getContext('2d');
    x.fillStyle='#fff';x.fillRect(0,0,p.width,p.height);
+   if(c.classList.contains('t-modern')){x.fillStyle='#0d6b63';x.fillRect(0,0,500,p.height)}
    if(pg.h)x.drawImage(cv,0,pg.y*2,cv.width,pg.h*2,0,pg.gap*2,cv.width,pg.h*2);
    if(sig&&n===pages.length-1)x.drawImage(cv,0,sy*2,cv.width,sh*2,0,at*2,cv.width,sh*2);
    if(n)pdf.addPage();
@@ -401,7 +463,7 @@ $('#dl').onclick=async()=>{
   });
   if(dls)await dls.save({filename:(C.mode==='cv'?'cv.pdf':'jibon-brittanto.pdf'),data:pdf.output('blob')});
   else pdf.save((C.mode==='cv'?'cv.pdf':'jibon-brittanto.pdf'));
-  m.textContent='PDF তৈরি হয়েছে।';
+  m.textContent='PDF তৈরি হয়েছে।';party();
   window.goatcounter&&goatcounter.count&&goatcounter.count({path:C.mode==='cv'?'cv-download':'biodata-download',event:true});
  }catch(e){m.textContent='PDF সেভ হয়নি। আবার বোতাম চাপুন।'}
  c.remove();b.disabled=false
