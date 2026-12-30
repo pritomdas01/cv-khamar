@@ -308,6 +308,8 @@ body>*:not(#print){display:none!important}
 #print .sheet{transform:none;margin:0}
 #print tr,#print .i,#print li,#print .en,#print .sig{break-inside:avoid}
 #print h3{break-after:avoid}
+#print.multi .sheet{padding-bottom:0!important}
+#print.multi .sig{padding-top:28px!important}
 }
 #colors{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
 #colors button{width:34px;height:34px;padding:0;border-radius:50%}
@@ -1141,11 +1143,14 @@ function arrange(){
  const s=$('#sheet');
  const size=z=>{s.style.width=794*z+'px';s.style.minHeight='0';return s.offsetHeight};
  const full=z=>s.style.minHeight=Math.floor(1123*z)+'px';
- let f=S.fs;s.style.fontSize=f+'px';s.classList.remove('compact');Z=1;PAGES=1;
+ let f=S.fs;s.style.fontSize=f+'px';s.style.lineHeight='';s.classList.remove('compact');Z=1;PAGES=1;
  let h=size(1);
  if(h<=1123){
-  while(h<800&&f<S.fs+2){f+=.5;s.style.fontSize=f+'px';h=size(1)}
-  full(1);return}
+  /* লেখা কম হলে বড় করো (সর্বোচ্চ ১.৪ গুণ), তারপরও ফাঁকা থাকলে লাইনের দূরত্ব বাড়াও */
+  for(let z=.975;z>=.7;z-=.025){if(size(z)>1123*z-8)break;Z=z}
+  let lh=parseFloat(getComputedStyle(s).lineHeight)/parseFloat(getComputedStyle(s).fontSize);
+  while(lh<2.2&&size(Z)<1123*Z*.93){lh+=.05;s.style.lineHeight=lh;if(size(Z)>1123*Z-8){lh-=.05;s.style.lineHeight=lh;break}}
+  size(Z);full(Z);return}
  if(S.one!==false){
   s.classList.add('compact');
   for(let z=1;z<=1.401;z+=.025){if(size(z)<=1123*z){Z=z;full(z);return}}
@@ -1187,7 +1192,7 @@ $('#jpg').onclick=()=>{JPG=true;$('#dl').onclick()};
 $('#dl').onclick=async()=>{const asJpg=JPG;JPG=false;
  if(SAMPLE){$('#msg').textContent='আগে নিজের নাম লিখুন।';return}
  const b=$('#dl'),m=$('#msg');b.disabled=true;m.textContent='PDF তৈরি হচ্ছে…';
- const c=$('#sheet').cloneNode(true);c.removeAttribute('id');c.id='sheet';c.style.cssText=(S.color?'--tc:'+S.color+';--tl:'+S.color+'22;':'')+'transform:none;position:absolute;left:-10000px;top:0;font-size:'+$('#sheet').style.fontSize+';width:'+$('#sheet').style.width+';min-height:'+$('#sheet').style.minHeight;
+ const c=$('#sheet').cloneNode(true);c.removeAttribute('id');c.id='sheet';c.style.cssText=(S.color?'--tc:'+S.color+';--tl:'+S.color+'22;':'')+'line-height:'+$('#sheet').style.lineHeight+';transform:none;position:absolute;left:-10000px;top:0;font-size:'+$('#sheet').style.fontSize+';width:'+$('#sheet').style.width+';min-height:'+$('#sheet').style.minHeight;
  try{
   await Promise.all(['Noto Sans Bengali','Noto Serif Bengali','Noto Serif','Arimo'].flatMap(f=>['400','700'].map(w=>document.fonts.load(w+' 16px "'+f+'"','Aঅ'))));
   await document.fonts.ready;
@@ -1358,8 +1363,8 @@ $('#dl').onclick=async()=>{
  await document.fonts.ready;
  $('#print')?.remove();$('#pageCss')?.remove();
  const src=$('#sheet'),c=src.cloneNode(true);c.removeAttribute('id');c.classList.add('sheet');
- c.style.cssText=(S.color?'--tc:'+S.color+';--tl:'+S.color+'22;':'')+'font-size:'+src.style.fontSize+';width:'+(794*Z)+'px;zoom:'+1/Z+';min-height:'+(PAGES===1?Math.floor(1120*Z)+'px':'0');
- el('div',{id:'print'},document.body).appendChild(c);
+ c.style.cssText=(S.color?'--tc:'+S.color+';--tl:'+S.color+'22;':'')+'line-height:'+src.style.lineHeight+';font-size:'+src.style.fontSize+';width:'+(794*Z)+'px;zoom:'+1/Z+';min-height:'+(PAGES===1?Math.floor(1120*Z)+'px':'0');
+ el('div',{id:'print',className:PAGES>1?'multi':''},document.body).appendChild(c);
  el('style',{id:'pageCss',textContent:'@page{size:A4;margin:'+(PAGES===1?'0':'10mm 0')+'}@page:first{margin-top:0}'},document.head);
  const title=document.title,name=(C.mode==='cv'?C.head[0].v:S.info[0].v).trim();
  document.title=(C.mode==='cv'?'CV':'Biodata')+(name?' - '+name:'');
