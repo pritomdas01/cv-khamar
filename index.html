@@ -325,7 +325,9 @@ body>*:not(#print){display:none!important}
 #sheetTools button{min-height:40px;padding:6px 12px;font-size:14px}#sheetTools b{min-width:48px;text-align:center}#sheetTools small{width:100%;color:var(--mute)}
 #wrap.editing{overflow:auto;max-height:70vh}
 e-d{outline:1px dashed #93c5fd;cursor:text}e-d:focus{outline:2px solid var(--ac);background:#eff6ff}
-label[for=fs],#fs{display:none}
+#fsAuto{margin-bottom:8px;min-height:40px}
+#print.measure{display:block;position:absolute;left:-10000px;top:0}
+#print .sheet:not(.t-modern){padding:0!important}
 </style>
 </head>
 <body>
@@ -350,7 +352,7 @@ label[for=fs],#fs{display:none}
 <div class="r"><label for="ps">ছবির সাইজ</label><input type="range" id="ps" min="0.7" max="1.5" step="0.05"></div>
 <button id="rm" type="button">ছবি সরান</button> <button id="recrop" type="button">ছবি ঠিক করুন</button>
 <div class="r"><label for="sgf">স্বাক্ষরের ছবি (সাদা কাগজে)</label><input type="file" id="sgf" accept="image/*"><button type="button" id="sgx">স্বাক্ষর সরান</button></div></fieldset>
-<fieldset class="closed"><legend>লেখার সাইজ</legend><div class="r"><label for="fs">ছোট / বড়</label><input type="range" id="fs" min="12" max="20" step="0.5"></div><div class="r"><label><input type="checkbox" id="one">এক পাতার মধ্যে রাখো</label></div><div class="r"><label><input type="checkbox" id="auto">অভিজ্ঞতা অনুযায়ী section সাজাও</label></div><small id="pages"></small></fieldset>
+<fieldset><legend>লেখার সাইজ</legend><div class="r"><label for="fs">ছোট / বড়</label><input type="range" id="fs" min="0.7" max="1.4" step="0.05"></div><button type="button" id="fsAuto"></button><div class="r"><label><input type="checkbox" id="one">এক পাতার মধ্যে রাখো</label></div><div class="r"><label><input type="checkbox" id="auto">অভিজ্ঞতা অনুযায়ী section সাজাও</label></div><small id="pages"></small></fieldset>
 <div id="bio">
 <fieldset id="info"><legend>ব্যক্তিগত তথ্য</legend></fieldset>
 <p><button id="add" type="button">+ নতুন ঘর যোগ করুন</button></p>
@@ -1136,6 +1138,9 @@ function sheetTools(){
   el('button',{type:'button',id:'aUndo'},box).onclick=()=>{S.edits={};draw()};
   el('small',{id:'eHint'},box)}
  $('#aNow').textContent=Math.round(100/Z)+'%';
+ const r=$('#fs');r.oninput=()=>{S.size=+r.value;draw()};r.value=S.size||1/Z;
+ $('#fsAuto').onclick=()=>{delete S.size;draw()};
+ $('#fsAuto').textContent=(S.size?L('Auto সাইজে ফিরুন','Back to auto size'):L('Auto সাইজ চালু ✓','Auto size on ✓'))+' ('+Math.round(100/Z)+'%)';
  $('#aAuto').textContent=S.size?L('প্রস্তাবিত সাইজ','Suggested size'):L('প্রস্তাবিত ✓','Suggested ✓');
  $('#aEdit').textContent=EDIT?L('Edit শেষ','Done editing'):L('লেখা edit করুন','Edit text');
  $('#aUndo').textContent=L('Edit বাতিল','Undo edits');
@@ -1397,9 +1402,16 @@ $('#dl').onclick=async()=>{
  await document.fonts.ready;
  $('#print')?.remove();$('#pageCss')?.remove();
  const src=$('#sheet'),c=src.cloneNode(true);c.removeAttribute('id');c.classList.add('sheet');
- c.style.cssText=(S.color?'--tc:'+S.color+';--tl:'+S.color+'22;':'')+'line-height:'+src.style.lineHeight+';font-size:'+src.style.fontSize+';width:'+(794*Z)+'px;zoom:'+1/Z+';min-height:'+(PAGES===1?Math.floor(1120*Z)+'px':'0');
- el('div',{id:'print',className:PAGES>1?'multi':''},document.body).appendChild(c);
- el('style',{id:'pageCss',textContent:'@page{size:A4;margin:'+(PAGES===1?'0':'10mm 0')+'}@page:first{margin-top:0}'},document.head);
+ /* ফাঁক শুধু page margin থেকে; A4 আর Letter দুই কাগজেই ধরে এমন মাপ: 730 x 965px */
+ const base='line-height:'+src.style.lineHeight+';font-size:'+src.style.fontSize+';'+(S.color?'--tc:'+S.color+';--tl:'+S.color+'22;':'');
+ const box=el('div',{id:'print',className:'measure'},document.body);box.appendChild(c);
+ const height=z=>{c.style.cssText=base+'width:'+730/z+'px;min-height:0';return c.offsetHeight*z};
+ let z=Math.min(1.15,1/Z),h=height(z);
+ if(!S.size)while(h>965&&z>.74){z-=.02;h=height(z)}
+ const one=h<=965;if(!one){z=Math.min(1,1/Z);height(z)}
+ c.style.zoom=z;c.style.minHeight=one?Math.floor(955/z)+'px':'0';
+ box.className=one?'':'multi';
+ el('style',{id:'pageCss',textContent:'@page{size:A4;margin:8mm}'},document.head);
  const title=document.title,name=(C.mode==='cv'?C.head[0].v:S.info[0].v).trim();
  document.title=(C.mode==='cv'?'CV':'Biodata')+(name?' - '+name:'');
  addEventListener('afterprint',()=>document.title=title,{once:true});
