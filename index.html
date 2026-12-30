@@ -321,6 +321,11 @@ body>*:not(#print){display:none!important}
 :is(#sheet,.sheet).tc .nm{color:var(--tc)}
 :is(#sheet,.sheet).tc.t-modern{background:linear-gradient(90deg,var(--tc) 250px,#fff 250px)}
 :is(#sheet,.sheet).tc.t-modern aside h3{color:#fff;border-color:#fff!important}
+#sheetTools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+#sheetTools button{min-height:40px;padding:6px 12px;font-size:14px}#sheetTools b{min-width:48px;text-align:center}#sheetTools small{width:100%;color:var(--mute)}
+#wrap.editing{overflow:auto;max-height:70vh}
+e-d{outline:1px dashed #93c5fd;cursor:text}e-d:focus{outline:2px solid var(--ac);background:#eff6ff}
+label[for=fs],#fs{display:none}
 </style>
 </head>
 <body>
@@ -553,7 +558,7 @@ S.more.forEach(m=>{const lab=el('label',{className:'r'},$('#more'));check(m,'on'
 const sl=el('label',{className:'r'},$('#more'));check(S,'sign',sl);el('span',{textContent:'স্বাক্ষরের জায়গা'},sl);
 $('#onPhoto').checked=S.onPhoto;
 $('#onPhoto').onchange=e=>{S.onPhoto=e.target.checked;draw()};
-S.fs=S.fs||14;S.ps=S.ps||1;
+S.fs=14;S.ps=S.ps||1;
 $('#auto').checked=S.auto!==false;$('#auto').onchange=e=>{S.auto=e.target.checked;draw()};
 $('#one').checked=S.one!==false;$('#one').onchange=e=>{S.one=e.target.checked;draw()};
 ['fs','ps'].forEach(k=>{const r=$('#'+k);r.value=S[k];r.oninput=()=>{S[k]=+r.value;draw()}});
@@ -1110,6 +1115,34 @@ function paintColor(){
   COLORS.forEach(v=>{const b=el('button',{type:'button'},box);b.dataset.c=v;b.style.background=v||'#fff';b.setAttribute('aria-label',v||'আসল রং');if(!v)b.textContent='আসল';b.onclick=()=>{S.color=v;draw()}})}
  box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===(S.color||'')))
 }
+/* ---- preview-তে সরাসরি লেখা বদলানো ---- */
+function applyEdits(){
+ const key=C.mode+(C.mode==='cv'?S.tpl||'job':''),map=SAMPLE?{}:((S.edits=S.edits||{})[key]=S.edits[key]||{});
+ const w=document.createTreeWalker($('#sheet'),4),nodes=[],seen={};
+ while(w.nextNode())if(w.currentNode.nodeValue.trim())nodes.push(w.currentNode);
+ nodes.forEach(t=>{const o=t.nodeValue;seen[o]=(seen[o]||0)+1;const k=o+'|'+seen[o];
+  if(k in map)t.nodeValue=map[k];
+  if(EDIT&&!SAMPLE){const e=document.createElement('e-d');e.contentEditable='true';t.replaceWith(e);e.appendChild(t);e.oninput=()=>{map[k]=e.textContent;save()};e.onkeydown=v=>{if(v.key==='Enter'){v.preventDefault();e.blur()}}}})
+}
+function sheetTools(){
+ let box=$('#sheetTools');
+ if(!box){box=el('div',{id:'sheetTools'});$('#wrap').before(box);
+  const step=d=>{S.size=Math.min(1.4,Math.max(.7,Math.round(((S.size||1/Z)+d)*20)/20));draw()};
+  el('button',{type:'button',id:'aMinus',textContent:'A−'},box).onclick=()=>step(-.05);
+  el('b',{id:'aNow'},box);
+  el('button',{type:'button',id:'aPlus',textContent:'A+'},box).onclick=()=>step(.05);
+  el('button',{type:'button',id:'aAuto'},box).onclick=()=>{delete S.size;draw()};
+  el('button',{type:'button',id:'aEdit'},box).onclick=()=>{if(SAMPLE){$('#msg').textContent=L('আগে নিজের নাম লিখুন।','Type your name first.');$('#eHint').textContent=$('#msg').textContent;return}EDIT=!EDIT;draw()};
+  el('button',{type:'button',id:'aUndo'},box).onclick=()=>{S.edits={};draw()};
+  el('small',{id:'eHint'},box)}
+ $('#aNow').textContent=Math.round(100/Z)+'%';
+ $('#aAuto').textContent=S.size?L('প্রস্তাবিত সাইজ','Suggested size'):L('প্রস্তাবিত ✓','Suggested ✓');
+ $('#aEdit').textContent=EDIT?L('Edit শেষ','Done editing'):L('লেখা edit করুন','Edit text');
+ $('#aUndo').textContent=L('Edit বাতিল','Undo edits');
+ $('#aUndo').hidden=!Object.values(S.edits||{}).some(m=>Object.keys(m).length);
+ $('#eHint').textContent=EDIT?L('যে লেখা বদলাবেন সেটায় চাপুন। পাশে সরিয়ে পুরোটা দেখুন।','Tap any text to change it. Scroll sideways to see it all.'):'';
+ $('#wrap').classList.toggle('editing',EDIT)
+}
 function render(){
  $('#sheet').style.fontSize=S.fs+'px';$('#rm').hidden=!S.photo;
  const pic=S.onPhoto&&S.photo;
@@ -1131,33 +1164,34 @@ function render(){
  if(!drawCurrent())$('#sheet').innerHTML=h;
  window.addSign&&addSign();
  paintColor();
+ applyEdits();
  formFor();
  arrange();
  fit();
+ sheetTools();
  $('#pages').textContent=PAGES>1?(LANG==='en'?'Too much text for one page, so the PDF will have more pages.':'তথ্য অনেক বেশি, তাই PDF একাধিক পাতার হবে।'):'';
  
 }
 /* এক পাতায় ধরানো: আগে ফাঁকা জায়গা কমাও, তারপর পুরো পাতাটা অনুপাতে ছোট করো (সর্বোচ্চ ১.৪ গুণ) */
-let Z=1,PAGES=1;
+let Z=1,PAGES=1,EDIT=false;
 function arrange(){
- const s=$('#sheet');
- const size=z=>{s.style.width=794*z+'px';s.style.minHeight='0';return s.offsetHeight};
- const full=z=>s.style.minHeight=Math.floor(1123*z)+'px';
- let f=S.fs;s.style.fontSize=f+'px';s.style.lineHeight='';s.classList.remove('compact');Z=1;PAGES=1;
- let h=size(1);
- if(h<=1123){
-  /* লেখা কম হলে বড় করো (সর্বোচ্চ ১.৪ গুণ), তারপরও ফাঁকা থাকলে লাইনের দূরত্ব বাড়াও */
-  for(let z=.975;z>=.7;z-=.025){if(size(z)>1123*z-8)break;Z=z}
+ const s=$('#sheet'),size=z=>{s.style.width=794*z+'px';s.style.minHeight='0';return s.offsetHeight},full=z=>s.style.minHeight=Math.floor(1123*z)+'px';
+ s.style.fontSize='14px';s.style.lineHeight='';s.classList.remove('compact');Z=1;PAGES=1;
+ if(S.size){ /* নিজে বেছে নেওয়া সাইজ */
+  Z=1/S.size;const h=size(Z);
+  if(h>1123*Z+2){PAGES=Math.ceil(h/(1123*Z))}full(Z);return}
+ if(size(1)<=1123){ /* লেখা কম: অল্প বড় করো, বেশি নয় */
+  for(let z=.975;z>=1/1.15;z-=.025){if(size(z)>1123*z-8)break;Z=z}
   let lh=parseFloat(getComputedStyle(s).lineHeight)/parseFloat(getComputedStyle(s).fontSize);
-  while(lh<2.2&&size(Z)<1123*Z*.93){lh+=.05;s.style.lineHeight=lh;if(size(Z)>1123*Z-8){lh-=.05;s.style.lineHeight=lh;break}}
+  while(lh<1.85&&size(Z)<1123*Z*.9){lh+=.05;s.style.lineHeight=lh;if(size(Z)>1123*Z-8){s.style.lineHeight=lh-.05;break}}
   size(Z);full(Z);return}
- if(S.one!==false){
+ if(S.one!==false){ /* একটু বেশি হলে এক পাতায় ধরাও, তবে খুব ছোট নয় */
   s.classList.add('compact');
-  for(let z=1;z<=1.401;z+=.025){if(size(z)<=1123*z){Z=z;full(z);return}}
+  for(let z=1;z<=1.251;z+=.025){if(size(z)<=1123*z){Z=z;full(z);return}}
   s.classList.remove('compact')}
  size(1);PAGES=Math.max(2,Math.ceil(s.offsetHeight/1123));full(1)
 }
-function fit(){const w=$('#wrap'),s=$('#sheet'),k=Math.min(1/Z,w.clientWidth/s.offsetWidth);s.style.transform='scale('+k+')';w.style.height=s.offsetHeight*k+'px'}
+function fit(){const w=$('#wrap'),s=$('#sheet'),fitK=Math.min(1/Z,w.clientWidth/s.offsetWidth),k=EDIT?Math.max(fitK,.85/Z):fitK;s.style.transform='scale('+k+')';w.style.height=s.offsetHeight*k+'px'}
 addEventListener('resize',fit);
 xForm();gallery();['corp','modern','student'].forEach(k=>$('#heroArt').appendChild($('#gal [data-t='+k+'] .th').cloneNode(true)));scaleThumbs();document.fonts.ready.then(scaleThumbs);$('#go1').onclick=()=>$('#step').scrollIntoView({behavior:'smooth'});
 $('#lang').value=LANG;
@@ -1208,19 +1242,19 @@ $('#dl').onclick=async()=>{const asJpg=JPG;JPG=false;
   const pages=[];
   let y=0;
   while(y<H-2){
-   const gap=pages.length?48:0,room=1123-gap-40;
+   const gap=pages.length?48:0,room=1123*Z-gap-40;
    let end=H;
    if(H-y>room){const fits=cuts.filter(v=>v>y+200&&v<=y+room);end=fits.length?Math.max(...fits)+2:y+room}
    pages.push({y,h:end-y,gap});y=end
   }
   let sy=0,sh=0,at=0;
   if(sig){
-   sy=box(sig).top-top;sh=box(sig).height;at=1123-40-sh;
+   sy=box(sig).top-top;sh=box(sig).height;at=1123*Z-40-sh;
    const last=pages[pages.length-1];
    if(last.gap+last.h>at+60)pages.push({y:0,h:0,gap:0})
   }
   pages.forEach((pg,n)=>{
-   const p=el('canvas',{width:cv.width,height:2246}),x=p.getContext('2d');
+   const p=el('canvas',{width:cv.width,height:Math.round(2246*Z)}),x=p.getContext('2d');
    x.fillStyle='#fff';x.fillRect(0,0,p.width,p.height);
    if(c.classList.contains('t-modern')){x.fillStyle=S.color||'#14284f';x.fillRect(0,0,500,p.height)}
    if(pg.h)x.drawImage(cv,0,pg.y*2,cv.width,pg.h*2,0,pg.gap*2,cv.width,pg.h*2);
